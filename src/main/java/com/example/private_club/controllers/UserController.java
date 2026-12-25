@@ -3,7 +3,7 @@ package com.example.private_club.controllers;
 import com.example.private_club.dto.UserCreateDTO;
 import com.example.private_club.dto.UserDTO;
 import com.example.private_club.dto.UserUpdateDTO;
-import com.example.private_club.service.UserServiceImpl;
+import com.example.private_club.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -14,9 +14,9 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/v1")
 public class UserController {
-    private UserServiceImpl userService;
+    private final UserService userService;
 
-    public UserController(UserServiceImpl userService) {
+    public UserController(UserService userService) {
         this.userService = userService;
     }
 

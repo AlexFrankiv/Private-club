@@ -3,7 +3,7 @@ package com.example.private_club.service;
 import com.example.private_club.dto.UserCreateDTO;
 import com.example.private_club.dto.UserDTO;
 import com.example.private_club.dto.UserUpdateDTO;
-import com.example.private_club.exepction.ResourceNotFoundException;
+import com.example.private_club.excepction.ResourceNotFoundException;
 import com.example.private_club.mapper.UserMapper;
 import com.example.private_club.repository.UserRepository;
 import org.springframework.stereotype.Service;
