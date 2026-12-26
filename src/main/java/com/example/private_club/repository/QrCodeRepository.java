@@ -1,8 +1,8 @@
 package com.example.private_club.repository;
 
 import com.example.private_club.entities.QRCode;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 import java.util.Optional;
@@ -12,6 +12,7 @@ public interface QrCodeRepository extends JpaRepository<QRCode, UUID> {
 
     Optional<QRCode> findByIdAndIsUsedFalse(UUID id);
 
-    @Query("SELECT q FROM QRCode q JOIN FETCH q.user")
-    List<QRCode> findAllWithUser();
+    @Override
+    @EntityGraph(attributePaths = "user")
+    List<QRCode> findAll();
 }

@@ -4,21 +4,20 @@ import com.example.private_club.dto.UserCreateDTO;
 import com.example.private_club.dto.UserDTO;
 import com.example.private_club.dto.UserUpdateDTO;
 import com.example.private_club.excepction.ResourceNotFoundException;
+import com.example.private_club.excepction.UserNotFoundException;
 import com.example.private_club.mapper.UserMapper;
 import com.example.private_club.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
-
-    public UserServiceImpl(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
 
     @Override
     public List<UserDTO> getAllUsers() {
@@ -31,7 +30,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserDTO getUser(UUID id) {
         var user = userRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Пользователь с id - " + id + "не найден!"));
+                .orElseThrow(() -> new UserNotFoundException("Пользователь с id - " + id + "не найден!"));
         return UserMapper.toDto(user);
     }
 
@@ -46,7 +45,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserDTO updateUser(UserUpdateDTO data, UUID id) {
         var user = userRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Пользователь с id - " + id + "не найден!"));
+                .orElseThrow(() -> new UserNotFoundException("Пользователь с id - " + id + "не найден!"));
         UserMapper.updateEntity(data, user);
         userRepository.save(user);
         var userDto = UserMapper.toDto(user);
